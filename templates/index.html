@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes & Social Share</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --surface-color: #161f30;
+            --surface-hover: #1e293b;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --primary: #38bdf8;
+            --primary-glow: rgba(56, 189, 248, 0.15);
+            --primary-dark: #0284c7;
+            
+            --tag-feature: #10b981;
+            --tag-feature-glow: rgba(16, 185, 129, 0.1);
+            --tag-issue: #f59e0b;
+            --tag-issue-glow: rgba(245, 158, 11, 0.1);
+            --tag-deprecation: #ef4444;
+            --tag-deprecation-glow: rgba(239, 68, 68, 0.1);
+            --tag-other: #a855f7;
+            --tag-other-glow: rgba(168, 85, 247, 0.1);
+            
+            --twitter-color: #1d9bf0;
+            --twitter-hover: #1a8cd8;
+            
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 2rem;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary), #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.3));
+        }
+
+        .logo-text h1 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.1rem;
+        }
+
+        .actions-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #0b0f19;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+            font-family: var(--font-body);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-refresh {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-refresh:hover {
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: none;
+        }
+
+        .spinner {
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        main {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            .composer-sidebar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+                max-height: 80vh;
+                border-radius: 20px 20px 0 0 !important;
+                box-shadow: 0 -10px 25px rgba(0,0,0,0.5) !important;
+                transform: translateY(100%);
+                transition: transform 0.3s ease-out;
+            }
+            .composer-sidebar.active {
+                transform: translateY(0);
+            }
+            .composer-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+                backdrop-filter: blur(4px);
+            }
+            .composer-overlay.active {
+                display: block;
+            }
+        }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .filter-bar {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex-grow: 1;
+            max-width: 400px;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-glow);
+        }
+
+        .tag-filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+        }
+
+        .filter-tag:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+        }
+
+        .filter-tag.active {
+            background: var(--primary-glow);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .feed-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Skeletal Loader */
+        .skeleton-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .skeleton-line {
+            height: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .skeleton-title { width: 40%; height: 24px; }
+        .skeleton-text-1 { width: 90%; }
+        .skeleton-text-2 { width: 85%; }
+        .skeleton-text-3 { width: 60%; }
+
+        /* Release Card */
+        .release-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .release-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 4px;
+            background: transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .release-card.type-feature::before { background: var(--tag-feature); }
+        .release-card.type-issue::before { background: var(--tag-issue); }
+        .release-card.type-deprecation::before { background: var(--tag-deprecation); }
+        .release-card.type-other::before { background: var(--tag-other); }
+
+        .release-card:hover {
+            transform: translateX(4px);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: var(--surface-hover);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .release-card.selected {
+            border-color: var(--primary);
+            background: rgba(56, 189, 248, 0.02);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .card-tag {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .type-feature .card-tag {
+            background: var(--tag-feature-glow);
+            color: var(--tag-feature);
+        }
+
+        .type-issue .card-tag {
+            background: var(--tag-issue-glow);
+            color: var(--tag-issue);
+        }
+
+        .type-deprecation .card-tag {
+            background: var(--tag-deprecation-glow);
+            color: var(--tag-deprecation);
+        }
+
+        .type-other .card-tag {
+            background: var(--tag-other-glow);
+            color: var(--tag-other);
+        }
+
+        .card-body {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .card-body a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .card-body a:hover {
+            text-decoration: underline;
+        }
+
+        .card-body code {
+            font-family: monospace;
+            background: rgba(0,0,0,0.3);
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #f472b6;
+        }
+
+        .card-body ul, .card-body ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .card-body li {
+            margin-bottom: 0.25rem;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 0.75rem;
+        }
+
+        .btn-select-tweet {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-select-tweet:hover {
+            background: rgba(29, 155, 240, 0.1);
+            border-color: var(--twitter-color);
+            color: var(--twitter-color);
+        }
+
+        .release-card.selected .btn-select-tweet {
+            background: var(--twitter-color);
+            color: white;
+            border-color: var(--twitter-color);
+        }
+
+        /* Composer Sidebar */
+        .composer-sidebar {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 6.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .composer-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .composer-title i {
+            color: var(--twitter-color);
+        }
+
+        .composer-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+            border: 2px dashed rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            gap: 0.75rem;
+        }
+
+        .composer-empty i {
+            font-size: 2.5rem;
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .composer-active-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .composer-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tweet-textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.25);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: vertical;
+            min-height: 120px;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .tweet-textarea:focus {
+            border-color: var(--twitter-color);
+            box-shadow: 0 0 0 2px rgba(29, 155, 240, 0.15);
+        }
+
+        .composer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .char-counter {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .char-counter.warning {
+            color: var(--tag-issue);
+        }
+
+        .char-counter.error {
+            color: var(--tag-deprecation);
+        }
+
+        .btn-tweet {
+            background-color: var(--twitter-color);
+            color: white;
+            width: 100%;
+            justify-content: center;
+            padding: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .btn-tweet:hover {
+            background-color: var(--twitter-hover);
+            box-shadow: 0 4px 12px rgba(29, 155, 240, 0.25);
+        }
+
+        .btn-tweet:disabled {
+            background-color: rgba(29, 155, 240, 0.3) !important;
+            color: rgba(255, 255, 255, 0.4) !important;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .selected-preview {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .selected-preview-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 4rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            max-width: 400px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            z-index: 10000;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-success i { color: #10b981; }
+        .toast-error i { color: #ef4444; }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <i class="fa-solid fa-database logo-icon"></i>
+                <div class="logo-text">
+                    <h1>BigQuery Release Hub</h1>
+                    <p>Track updates and broadcast to the cloud community</p>
+                </div>
+            </div>
+            <div class="actions-section">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Connected</span>
+                </div>
+                <button class="btn btn-refresh" id="btn-refresh">
+                    <i class="fa-solid fa-arrows-rotate" id="refresh-icon"></i>
+                    <i class="fa-solid fa-spinner spinner" id="refresh-spinner"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="composer-overlay" id="composer-overlay"></div>
+
+    <main>
+        <!-- Content List Section -->
+        <section class="content-area">
+            <div class="filter-bar">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" class="search-input" id="search-input" placeholder="Search updates by keyword...">
+                </div>
+                <div class="tag-filters" id="tag-filters">
+                    <button class="filter-tag active" data-filter="all">All</button>
+                    <button class="filter-tag" data-filter="feature">Features</button>
+                    <button class="filter-tag" data-filter="issue">Issues</button>
+                    <button class="filter-tag" data-filter="deprecation">Deprecations</button>
+                </div>
+            </div>
+
+            <div class="feed-container" id="feed-container">
+                <!-- Skeleton loaders when loading -->
+                <div class="skeleton-card">
+                    <div class="skeleton-line skeleton-title"></div>
+                    <div class="skeleton-line skeleton-text-1"></div>
+                    <div class="skeleton-line skeleton-text-2"></div>
+                    <div class="skeleton-line skeleton-text-3"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton-line skeleton-title"></div>
+                    <div class="skeleton-line skeleton-text-1"></div>
+                    <div class="skeleton-line skeleton-text-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Composer Section (Sticky Sidebar) -->
+        <aside class="composer-sidebar" id="composer-sidebar">
+            <div class="composer-title">
+                <i class="fa-brands fa-x-twitter"></i>
+                <h2>Draft Tweet</h2>
+            </div>
+            
+            <div id="composer-empty-state" class="composer-empty">
+                <i class="fa-regular fa-paper-plane"></i>
+                <p>Select a release update from the list to compose a Tweet.</p>
+            </div>
+
+            <div id="composer-active-state" class="composer-active-content" style="display: none;">
+                <div class="selected-preview">
+                    <div class="composer-label">Selected Source</div>
+                    <div class="selected-preview-title" id="preview-date-type">June 15, 2026 • Feature</div>
+                    <p id="preview-text" class="text-truncate"></p>
+                </div>
+
+                <div>
+                    <div class="composer-label" style="margin-bottom: 0.5rem;">Edit Message</div>
+                    <textarea class="tweet-textarea" id="tweet-textarea" placeholder="What's happening?"></textarea>
+                </div>
+
+                <div class="composer-footer">
+                    <span class="char-counter" id="char-counter">0 / 280</span>
+                    <button class="btn btn-tweet" id="btn-share-tweet" disabled>
+                        <i class="fa-brands fa-x-twitter"></i>
+                        <span>Post on X</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Success!</span>
+    </div>
+
+    <footer>
+        <p>BigQuery Release Notes & Social Broadcast App. Powered by Flask & Google Cloud RSS.</p>
+    </footer>
+
+    <script>
+        // State
+        let allUpdates = [];
+        let selectedUpdateId = null;
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // DOM Elements
+        const feedContainer = document.getElementById('feed-container');
+        const btnRefresh = document.getElementById('btn-refresh');
+        const refreshIcon = document.getElementById('refresh-icon');
+        const refreshSpinner = document.getElementById('refresh-spinner');
+        const searchInput = document.getElementById('search-input');
+        const tagFilters = document.getElementById('tag-filters');
+        const composerEmptyState = document.getElementById('composer-empty-state');
+        const composerActiveState = document.getElementById('composer-active-state');
+        const tweetTextarea = document.getElementById('tweet-textarea');
+        const charCounter = document.getElementById('char-counter');
+        const btnShareTweet = document.getElementById('btn-share-tweet');
+        const previewDateType = document.getElementById('preview-date-type');
+        const previewText = document.getElementById('preview-text');
+        const statusText = document.getElementById('status-text');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        const composerSidebar = document.getElementById('composer-sidebar');
+        const composerOverlay = document.getElementById('composer-overlay');
+
+        // Initial loading
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchReleases();
+            
+            // Event listeners
+            btnRefresh.addEventListener('click', fetchReleases);
+            searchInput.addEventListener('input', handleSearch);
+            tweetTextarea.addEventListener('input', updateCharCount);
+            btnShareTweet.addEventListener('click', shareOnTwitter);
+            
+            // Filter click events
+            tagFilters.querySelectorAll('.filter-tag').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    tagFilters.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
+                    button.classList.add('active');
+                    currentFilter = button.dataset.filter;
+                    renderFeed();
+                });
+            });
+
+            // Close composer on mobile when clicking overlay
+            composerOverlay.addEventListener('click', closeMobileComposer);
+        });
+
+        // Show toast
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            toast.className = `toast show ${type === 'success' ? 'toast-success' : 'toast-error'}`;
+            toast.querySelector('i').className = type === 'success' ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-xmark';
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Parse HTML entries to split nested updates
+        // Google feeds often pack multiple <h3> tags into a single entry
+        function processFeedData(data) {
+            const updatesList = [];
+            let globalIdCounter = 0;
+            
+            data.entries.forEach(entry => {
+                const dateStr = entry.title || 'Unknown Date';
+                const contentHtml = entry.content;
+                const link = entry.link;
+                
+                if (!contentHtml) return;
+                
+                // Use DOMParser to parse the entry HTML
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(contentHtml, 'text/html');
+                
+                // Find all headings
+                const headings = Array.from(doc.querySelectorAll('h3'));
+                
+                if (headings.length === 0) {
+                    // Fallback if no h3 is present
+                    updatesList.push({
+                        id: `update-${globalIdCounter++}`,
+                        date: dateStr,
+                        type: 'other',
+                        contentHtml: contentHtml,
+                        contentText: doc.body.textContent.trim(),
+                        link: link
+                    });
+                } else {
+                    headings.forEach((h3, index) => {
+                        const type = h3.textContent.trim().toLowerCase();
+                        let sibling = h3.nextElementSibling;
+                        let updateHtml = '';
+                        let updateText = '';
+                        
+                        // Gather elements until the next H3
+                        while (sibling && sibling.tagName !== 'H3') {
+                            updateHtml += sibling.outerHTML;
+                            updateText += sibling.textContent + ' ';
+                            sibling = sibling.nextElementSibling;
+                        }
+                        
+                        // Clean text for Twitter preview
+                        updateText = updateText.replace(/\s+/g, ' ').trim();
+                        
+                        updatesList.push({
+                            id: `update-${globalIdCounter++}`,
+                            date: dateStr,
+                            type: ['feature', 'issue', 'deprecation'].includes(type) ? type : 'other',
+                            typeName: h3.textContent.trim(),
+                            contentHtml: updateHtml,
+                            contentText: updateText,
+                            link: link
+                        });
+                    });
+                }
+            });
+            
+            return updatesList;
+        }
+
+        // Fetch data from Flask API
+        async function fetchReleases() {
+            setLoading(true);
+            try {
+                const response = await fetch('/api/releases');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    allUpdates = processFeedData(data);
+                    statusText.textContent = 'Sync Complete';
+                    showToast('Release notes synced successfully!');
+                    renderFeed();
+                } else {
+                    showToast(data.message || 'Error parsing feed', 'error');
+                    statusText.textContent = 'Sync Failed';
+                    renderEmptyState('Failed to read release feed.');
+                }
+            } catch (error) {
+                console.error(error);
+                showToast('Network error while fetching feed.', 'error');
+                statusText.textContent = 'Offline / Error';
+                renderEmptyState('Network error, please check connection.');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        function setLoading(isLoading) {
+            if (isLoading) {
+                refreshIcon.style.display = 'none';
+                refreshSpinner.style.display = 'inline-block';
+                btnRefresh.disabled = true;
+                
+                // Show skeletons
+                feedContainer.innerHTML = `
+                    <div class="skeleton-card">
+                        <div class="skeleton-line skeleton-title"></div>
+                        <div class="skeleton-line skeleton-text-1"></div>
+                        <div class="skeleton-line skeleton-text-2"></div>
+                        <div class="skeleton-line skeleton-text-3"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-line skeleton-title"></div>
+                        <div class="skeleton-line skeleton-text-1"></div>
+                        <div class="skeleton-line skeleton-text-2"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-line skeleton-title"></div>
+                        <div class="skeleton-line skeleton-text-1"></div>
+                        <div class="skeleton-line skeleton-text-2"></div>
+                    </div>
+                `;
+            } else {
+                refreshIcon.style.display = 'inline-block';
+                refreshSpinner.style.display = 'none';
+                btnRefresh.disabled = false;
+            }
+        }
+
+        // Render feed updates
+        function renderFeed() {
+            // Apply filters
+            let filtered = allUpdates;
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(u => u.type === currentFilter);
+            }
+            
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filtered = filtered.filter(u => 
+                    u.contentText.toLowerCase().includes(query) || 
+                    u.date.toLowerCase().includes(query) ||
+                    u.typeName.toLowerCase().includes(query)
+                );
+            }
+            
+            if (filtered.length === 0) {
+                renderEmptyState('No release notes found matching criteria.');
+                return;
+            }
+            
+            feedContainer.innerHTML = '';
+            
+            filtered.forEach(update => {
+                const card = document.createElement('div');
+                card.className = `release-card type-${update.type} ${selectedUpdateId === update.id ? 'selected' : ''}`;
+                card.dataset.id = update.id;
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-meta">
+                            <span class="card-date">${update.date}</span>
+                            <span class="card-tag">${update.typeName || update.type}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        ${update.contentHtml}
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-select-tweet" onclick="selectUpdate('${update.id}', event)">
+                            <i class="fa-solid fa-feather"></i>
+                            <span>${selectedUpdateId === update.id ? 'Selected' : 'Select to Tweet'}</span>
+                        </button>
+                    </div>
+                `;
+                
+                feedContainer.appendChild(card);
+            });
+        }
+
+        function renderEmptyState(message) {
+            feedContainer.innerHTML = `
+                <div class="empty-state">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <h3>No Updates Found</h3>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+
+        // Search trigger
+        function handleSearch(e) {
+            searchQuery = e.target.value;
+            renderFeed();
+        }
+
+        // Select an update to compose tweet
+        window.selectUpdate = function(id, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            
+            selectedUpdateId = id;
+            
+            // Re-render feed to apply "selected" visual state
+            renderFeed();
+            
+            const update = allUpdates.find(u => u.id === id);
+            if (!update) return;
+            
+            // Populate composer
+            composerEmptyState.style.display = 'none';
+            composerActiveState.style.display = 'flex';
+            
+            previewDateType.textContent = `${update.date} • ${update.typeName || update.type}`;
+            previewText.textContent = update.contentText;
+            
+            // Format starting tweet:
+            // "BigQuery Update [Feature] (June 15, 2026): " + content text + release link
+            const titleSegment = `BigQuery ${update.typeName || 'Update'} (${update.date}): `;
+            const linkSegment = `\n\nRead more: ${update.link}`;
+            
+            // Calculate available length for text
+            const remainingSpace = 280 - titleSegment.length - linkSegment.length;
+            
+            let trimmedText = update.contentText;
+            if (trimmedText.length > remainingSpace) {
+                trimmedText = trimmedText.substring(0, remainingSpace - 3) + '...';
+            }
+            
+            tweetTextarea.value = `${titleSegment}${trimmedText}${linkSegment}`;
+            updateCharCount();
+            
+            // Open mobile drawer
+            if (window.innerWidth <= 1024) {
+                composerSidebar.classList.add('active');
+                composerOverlay.classList.add('active');
+            }
+        };
+
+        function closeMobileComposer() {
+            composerSidebar.classList.remove('active');
+            composerOverlay.classList.remove('active');
+        }
+
+        // Tweet characters counting
+        function updateCharCount() {
+            const text = tweetTextarea.value;
+            // Twitter handles links differently (23 characters), but for simple local count:
+            const charCount = text.length;
+            
+            charCounter.textContent = `${charCount} / 280`;
+            
+            if (charCount > 280) {
+                charCounter.className = 'char-counter error';
+                btnShareTweet.disabled = true;
+            } else if (charCount > 250) {
+                charCounter.className = 'char-counter warning';
+                btnShareTweet.disabled = false;
+            } else {
+                charCounter.className = 'char-counter';
+                btnShareTweet.disabled = charCount === 0;
+            }
+        }
+
+        // Share on Twitter Intent
+        function shareOnTwitter() {
+            const text = tweetTextarea.value;
+            if (text.length > 280) {
+                showToast('Tweet exceeds length limit!', 'error');
+                return;
+            }
+            
+            const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+            window.open(twitterUrl, '_blank', 'width=550,height=420');
+            showToast('Twitter composer opened!');
+            
+            // Close mobile drawer after sharing
+            closeMobileComposer();
+        }
+    </script>
+</body>
+</html>
